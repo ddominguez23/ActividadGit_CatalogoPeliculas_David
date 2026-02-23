@@ -4,7 +4,6 @@ const yearInput = document.getElementById("yearInput");
 const addBtn = document.getElementById("addBtn");
 const deleteBtn = document.getElementById("deleteBtn");
 const editBtn = document.getElementById("editBtn");
-
 const movieList = document.getElementById("movieList");
 
 let movies = [];
@@ -24,7 +23,7 @@ function renderMovies() {
         <span class="badge">${m.year}</span>
       </div>
       <div class="actions">
-        <!-- En ramas se añadirán botones por película -->
+        <button class="small del" data-action="delete">Eliminar</button>
       </div>
     `;
 
@@ -47,10 +46,30 @@ function addMovie() {
   renderMovies();
 }
 
-// Solo funciona añadir al inicio
+function deleteMovieById(id) {
+  movies = movies.filter(m => m.id !== id);
+  renderMovies();
+}
+
+// Listener para añadir
 addBtn.addEventListener("click", addMovie);
 
-// Estos eventos se completarán en ramas
+// Listener para eliminar (PARTE 3)
+movieList.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+
+  const li = e.target.closest("li.item");
+  if (!li) return;
+
+  const id = Number(li.dataset.id);
+
+  if (btn.dataset.action === "delete") {
+    deleteMovieById(id);
+  }
+});
+
+// Estos botones aún no funcionan en esta rama
 deleteBtn.addEventListener("click", () => alert("Se implementa en rama eliminar"));
 editBtn.addEventListener("click", () => alert("Se implementa en rama editar"));
 
